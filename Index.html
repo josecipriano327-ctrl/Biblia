@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18251f">
+<title>Bíblia Sagrada — João Ferreira de Almeida</title>
+<style>
+:root{--bg:#f4f0e7;--paper:#fffdf7;--ink:#292c27;--muted:#77796f;--green:#263b30;--gold:#b58a48;--line:#e8e0d1;--soft:#eee8dc;--shadow:0 12px 35px #30271912}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+body.dark{--bg:#151a17;--paper:#202923;--ink:#eee9dc;--muted:#aaa99d;--green:#d5c49c;--gold:#d0ad6b;--line:#39443c;--soft:#29342d;--shadow:0 12px 35px #0005}
+header{background:var(--green);color:#fff;padding:22px 18px 18px;text-align:center;border-bottom:4px solid var(--gold)}
+.brand{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#e7d7b5}.logo{font-size:31px;margin:7px 0 2px}.subtitle{font:11px Arial,sans-serif;letter-spacing:2px;color:#e2d9c8}
+.topbar{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+button,select,input{font:14px Arial,sans-serif}button{cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:10px 13px}
+.topbar button{background:#ffffff16;color:white;border-color:#ffffff35}
+main{max-width:1000px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns:250px 1fr;gap:18px}
+.panel,.reader{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.panel{padding:17px;height:max-content}.section-title{font: bold 11px Arial,sans-serif;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin:2px 0 12px}
+select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);margin-bottom:12px}
+select{cursor:pointer}.panel .hint{font:12px Arial,sans-serif;color:var(--muted);line-height:1.5}
+.reader{padding:clamp(18px,4vw,42px);min-height:550px}.eyebrow{text-align:center;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+h1{text-align:center;font-size:clamp(28px,5vw,40px);font-weight:normal;margin:9px 0 5px;color:var(--green)}
+.ref{text-align:center;color:var(--muted);font:13px Arial,sans-serif;margin-bottom:24px}
+.rule{height:1px;background:var(--line);margin:18px auto 25px;max-width:130px}
+.verses{font-size:21px;line-height:1.9;max-width:680px;margin:auto}
+.verse{margin:0 0 12px}.num{font: bold 11px Arial,sans-serif;color:var(--gold);vertical-align:super;margin-right:7px}
+.verse.saved{background:var(--soft);border-radius:6px;padding:2px 7px}
+.controls{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:28px;flex-wrap:wrap}
+.controls button{min-width:105px}.small{font:12px Arial,sans-serif;color:var(--muted)}
+.status{font:12px Arial,sans-serif;color:var(--muted);text-align:center;margin:18px 0 0;min-height:18px}
+.saved-list{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}.saved-list button{width:100%;text-align:left;margin:4px 0;font-size:12px}
+footer{text-align:center;color:var(--muted);font:11px Arial,sans-serif;padding:18px 12px 30px}
+@media(max-width:700px){main{grid-template-columns:1fr}.panel{order:2}.reader{order:1;min-height:480px}.verses{font-size:19px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">Leitura • Meditação • Fé</div>
+ <div class="logo">✝ Bíblia Sagrada</div>
+ <div class="subtitle">JOÃO FERREIRA DE ALMEIDA</div>
+ <div class="topbar">
+  <button id="themeBtn">☾ Modo noturno</button>
+  <button id="smaller">A−</button><button id="larger">A+</button>
+ </div>
+</header>
+<main>
+ <aside class="panel">
+  <div class="section-title">Sagradas Escrituras</div>
+  <label class="small" for="book">Livro</label>
+  <select id="book"></select>
+  <label class="small" for="chapter">Capítulo</label>
+  <select id="chapter"></select>
+  <div class="section-title" style="margin-top:13px">Buscar na leitura</div>
+  <input id="search" placeholder="Palavra ou expressão…">
+  <button id="searchBtn" style="width:100%">Buscar neste capítulo</button>
+  <p class="hint">Escolhei um livro e capítulo para principiar a leitura. A busca considera o capítulo actualmente carregado.</p>
+  <div class="saved-list">
+   <div class="section-title">Versículos guardados</div>
+   <div id="favorites"><span class="small">Ainda não guardastes nenhum versículo.</span></div>
+  </div>
+ </aside>
+ <section class="reader">
+  <div class="eyebrow">A Palavra do Senhor</div>
+  <h1 id="heading">Evangelho segundo João</h1>
+  <div class="ref" id="reference">Capítulo 1</div>
+  <div class="rule"></div>
+  <div class="verses" id="verses"><p class="small">Carregando as Escrituras…</p></div>
+  <div class="controls">
+   <button id="prev">← Anterior</button>
+   <span class="small" id="progress">Capítulo 1</span>
+   <button id="next">Próximo →</button>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+ </section>
+</main>
+<footer>“Lâmpada para os meus pés é tua palavra, e luz para o meu caminho.” — Salmos 119:105<br>Texto carregado mediante serviço bíblico externo; requer ligação à internet.</footer>
+<script>
+const books = [
+["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],["Judas",1],["Apocalipse",22]
+];
+const bookSel=document.getElementById('book'), chapterSel=document.getElementById('chapter');
+books.forEach(([name])=>{let o=document.createElement('option');o.value=name;o.textContent=name;bookSel.append(o)});
+bookSel.value='João';
+let currentBook='João',currentChapter=1,verseData=[],fontSize=21;
+function setChapters(){chapterSel.innerHTML='';let count=books.find(b=>b[0]===bookSel.value)[1];for(let i=1;i<=count;i++){let o=document.createElement('option');o.value=i;o.textContent='Capítulo '+i;chapterSel.append(o)}}
+function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll(' ','-')}
+async function loadChapter(){
+ currentBook=bookSel.value;currentChapter=Number(chapterSel.value);
+ document.getElementById('heading').textContent=currentBook;
+ document.getElementById('reference').textContent='Capítulo '+currentChapter;
+ document.getElementById('progress').textContent=`${currentChapter} de ${books.find(b=>b[0]===currentBook)[1]}`;
+ document.getElementById('verses').innerHTML='<p class="small">Abrindo o texto sagrado…</p>';
+ document.getElementById('status').textContent='';
+ try{
+  const url=`https://bible-api.com/${encodeURIComponent(slug(currentBook))}%20${currentChapter}?translation=almeida`;
+  const response=await fetch(url);if(!response.ok)throw new Error('Não foi possível obter o capítulo.');
+  const data=await response.json();verseData=data.verses||[];
+  renderVerses(verseData);
+  document.getElementById('status').textContent='Texto bíblico carregado.';
+ }catch(e){
+  verseData=[];
+  document.getElementById('verses').innerHTML='<p>Não foi possível carregar este capítulo. Verificai a ligação à internet e tentai novamente.</p><p class="small">A aplicação utiliza a tradução Almeida disponibilizada pelo serviço Bible API.</p>';
+  document.getElementById('status').textContent='Falha ao carregar. Confere tua conexão.';
+ }
+}
+function renderVerses(data){
+ const box=document.getElementById('verses');box.innerHTML='';
+ if(!data.length){box.textContent='Nenhum versículo encontrado.';return}
+ data.forEach(v=>{
+  const p=document.createElement('p');p.className='verse';p.dataset.number=v.verse;
+  const n=document.createElement('span');n.className='num';n.textContent=v.verse;
+  p.append(n,document.createTextNode((v.text||'').trim()));
+  p.title='Tocar para guardar ou retirar dos guardados';
+  p.addEventListener('click',()=>toggleFavorite(v.verse,v.text));
+  if(isFavorite(currentBook,currentChapter,v.verse))p.classList.add('saved');
+  box.append(p);
+ });
+ box.style.fontSize=fontSize+'px';
+}
+function getFav(){try{return JSON.parse(localStorage.getItem('biblia-favs')||'[]')}catch{return []}}
+function isFavorite(b,c,v){return getFav().some(x=>x.b===b&&x.c===c&&x.v===v)}
+function toggleFavorite(v,t){
+ let f=getFav(),i=f.findIndex(x=>x.b===currentBook&&x.c===currentChapter&&x.v===v);
+ if(i>=0)f.splice(i,1);else f.push({b:currentBook,c:currentChapter,v,t});
+ localStorage.setItem('biblia-favs',JSON.stringify(f));renderVerses(verseData);renderFavorites();
+ document.getElementById('status').textContent=i>=0?'Versículo retirado dos guardados.':'Versículo guardado neste aparelho.';
+}
+function renderFavorites(){
+ const box=document.getElementById('favorites'),f=getFav();box.innerHTML='';
+ if(!f.length){box.innerHTML='<span class="small">Ainda não guardastes nenhum versículo.</span>';return}
+ f.slice(-12).reverse().forEach(x=>{let b=document.createElement('button');b.textContent=`${x.b} ${x.c}:${x.v}`;b.onclick=()=>{bookSel.value=x.b;setChapters();chapterSel.value=x.c;loadChapter()};box.append(b)});
+}
+bookSel.addEventListener('change',()=>{setChapters();loadChapter()});
+chapterSel.addEventListener('change',loadChapter);
+document.getElementById('prev').onclick=()=>{if(currentChapter>1){chapterSel.value=currentChapter-1;loadChapter()}else{document.getElementById('status').textContent='Este é o primeiro capítulo do livro.'}};
+document.getElementById('next').onclick=()=>{let max=books.find(b=>b[0]===currentBook)[1];if(currentChapter<max){chapterSel.value=currentChapter+1;loadChapter()}else{document.getElementById('status').textContent='Este é o derradeiro capítulo do livro.'}};
+document.getElementById('larger').onclick=()=>{fontSize=Math.min(32,fontSize+2);document.getElementById('verses').style.fontSize=fontSize+'px'};
+document.getElementById('smaller').onclick=()=>{fontSize=Math.max(15,fontSize-2);document.getElementById('verses').style.fontSize=fontSize+'px'};
+document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀ Modo claro':'☾ Modo noturno'};
+document.getElementById('searchBtn').onclick=()=>{
+ const q=document.getElementById('search').value.trim().toLocaleLowerCase('pt-BR');
+ if(!q){document.getElementById('status').textContent='Escrevei uma palavra para buscar.';return}
+ let hits=0;document.querySelectorAll('.verse').forEach(p=>{let match=p.textContent.toLocaleLowerCase('pt-BR').includes(q);p.style.display=match?'':'none';if(match)hits++});
+ document.getElementById('status').textContent=hits?`${hits} versículo(s) encontrado(s) neste capítulo.`:'Nenhum resultado neste capítulo.';
+};
+setChapters();renderFavorites();loadChapter();
+</script>
+</body></html>
